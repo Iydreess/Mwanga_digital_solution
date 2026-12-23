@@ -1,5 +1,5 @@
 /* ============================================================
-   MWANGA DIGITAL SOLUTIONS — Shared JavaScript
+   MWANGAZA DIGITAL SOLUTIONS — Shared JavaScript
    ============================================================ */
 
 /* ===== CUSTOM CURSOR ===== */
@@ -26,6 +26,28 @@ if(cursor && trail){
     });
   });
 }
+
+/* ===== THEME (dark default / light) ===== */
+function syncThemeToggle(){
+  const light = document.documentElement.getAttribute('data-theme') === 'light';
+  const label = light ? 'Switch to dark mode' : 'Switch to light mode';
+  document.querySelectorAll('.theme-toggle').forEach(btn => {
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    btn.setAttribute('aria-pressed', String(light));
+  });
+}
+function toggleTheme(){
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  root.classList.add('theme-anim');
+  if(next === 'light') root.setAttribute('data-theme', 'light');
+  else root.removeAttribute('data-theme');
+  try{ localStorage.setItem('theme', next); }catch(e){}
+  syncThemeToggle();
+  setTimeout(() => root.classList.remove('theme-anim'), 450);
+}
+syncThemeToggle();
 
 /* ===== NAVBAR SCROLL ===== */
 const navbar = document.getElementById('navbar');
